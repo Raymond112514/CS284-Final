@@ -76,10 +76,6 @@
   <!-- TODO: Replace with your paper title and authors -->
   <title>CS284 Final Project</title>
   
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
-  <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  
   <!-- Critical CSS - Load synchronously -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
@@ -173,7 +169,6 @@
     "@type": "Organization",
     "name": "INSTITUTION_OR_LAB_NAME",
     "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
     "sameAs": [
       "https://twitter.com/YOUR_TWITTER_HANDLE",
       "https://github.com/YOUR_GITHUB_USERNAME"
@@ -189,64 +184,16 @@
     <i class="fas fa-chevron-up"></i>
   </button>
 
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <!-- TODO: Replace with your lab's related works -->
-        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
-          <div class="work-info">
-            <!-- TODO: Replace with actual paper title -->
-            <h5>Paper Title 1</h5>
-            <!-- TODO: Replace with brief description -->
-            <p>Brief description of the work and its main contribution.</p>
-            <!-- TODO: Replace with venue and year -->
-            <span class="work-venue">Conference/Journal 2024</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <!-- TODO: Add more related works or remove extra items -->
-        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 2</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Paper Title 3</h5>
-            <p>Brief description of the work and its main contribution.</p>
-            <span class="work-venue">Conference/Journal 2023</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <main id="main-content">
   <header class="project-header">
     <nav class="project-tabs" role="tablist" aria-label="Project sections">
-      <button type="button" class="project-tab" role="tab" id="tab-proposal" data-tab="proposal" aria-controls="panel-proposal" aria-selected="true">Proposal</button>
+      <button type="button" class="project-tab" role="tab" id="tab-final" data-tab="final" aria-controls="panel-final" aria-selected="true">Final Project</button>
       <button type="button" class="project-tab" role="tab" id="tab-milestone" data-tab="milestone" aria-controls="panel-milestone" aria-selected="false" tabindex="-1">Milestone</button>
-      <button type="button" class="project-tab" role="tab" id="tab-final" data-tab="final" aria-controls="panel-final" aria-selected="false" tabindex="-1">Final Project</button>
+      <button type="button" class="project-tab" role="tab" id="tab-proposal" data-tab="proposal" aria-controls="panel-proposal" aria-selected="false" tabindex="-1">Proposal</button>
     </nav>
   </header>
 
-  <div id="panel-proposal" class="tab-panel" role="tabpanel" aria-labelledby="tab-proposal" data-tab="proposal">
+  <div id="panel-proposal" class="tab-panel" role="tabpanel" aria-labelledby="tab-proposal" data-tab="proposal" hidden>
     <section class="section">
       <div class="container is-max-desktop">
         <h1 class="title is-1 publication-title has-text-centered">Project Proposal</h1>
@@ -413,103 +360,59 @@
     </section>
   </div>
 
-  <div id="panel-final" class="tab-panel" role="tabpanel" aria-labelledby="tab-final" data-tab="final" hidden>
+  <div id="panel-final" class="tab-panel" role="tabpanel" aria-labelledby="tab-final" data-tab="final">
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">Academic Project Page</h1>
+            <h1 class="title is-1 publication-title">Final Project (TBD)</h1>
             <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
-              <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">First Author</a><sup>*</sup>,</span>
-                <span class="author-block">
-                  <a href="SECOND AUTHOR PERSONAL LINK" target="_blank">Second Author</a><sup>*</sup>,</span>
-                  <span class="author-block">
-                    <a href="THIRD AUTHOR PERSONAL LINK" target="_blank">Third Author</a>
-                  </span>
-                  </div>
+              <span class="author-block">Noah Steigler,</span>
+              <span class="author-block">Raymond Tsao,</span>
+              <span class="author-block">Ria Jain,</span>
+              <span class="author-block">Nikko Adrian Pacleb</span>
+            </div>
 
-                  <div class="is-size-5 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
-                    <span class="author-block">Institution Name<br>Conference name and year</span>
-                    <!-- TODO: Remove this line if no equal contribution -->
-                    <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-                    <!-- TODO: Add your supplementary material PDF or remove this section -->
-                    <span class="link-block">
-                      <a href="static/pdfs/supplementary_material.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Supplementary</span>
-                    </a>
-                  </span>
-
-                  <!-- TODO: Replace with your GitHub repository URL -->
-                  <span class="link-block">
-                    <a href="https://github.com/YOUR REPO HERE" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">University of California, Berkeley</span>
+            </div>
+            <div class="has-text-centered milestone-links">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="static/milestone/milestone.pdf" target="_blank" rel="noopener"
+                  class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
-                      <i class="fab fa-github"></i>
+                      <i class="fas fa-file-pdf"></i>
                     </span>
-                    <span>Code</span>
+                    <span>Paper</span>
                   </a>
                 </span>
-
-                <!-- TODO: Update with your arXiv paper ID -->
                 <span class="link-block">
-                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
+                  <a href="https://docs.google.com/presentation/d/1fbwPA8izYBRMAyMp7fQGSnce8q37pGUCqxi0wuOYv-8/edit?usp=sharing" target="_blank" rel="noopener"
                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
+                    <span class="icon">
+                      <i class="fas fa-file-powerpoint"></i>
+                    </span>
+                    <span>Slides</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://drive.google.com/file/d/19qpeP8KqKeADhzjbhTlXn6xzdiNMW7tF/view?usp=sharing" target="_blank" rel="noopener"
+                  class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-video"></i>
+                    </span>
+                    <span>Videos</span>
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 </section>
-
-
-<!-- Teaser video-->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- TODO: Replace with your teaser video -->
-      <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata">
-        <!-- TODO: Add your video file path here -->
-        <source src="static/videos/banner_video.mp4" type="video/mp4">
-      </video>
-      <!-- TODO: Replace with your video description -->
-      <h2 class="subtitle has-text-centered">
-        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
-      </h2>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
 
 <!-- Paper abstract -->
 <section class="section hero is-light">
@@ -518,9 +421,8 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin ullamcorper tellus sed ante aliquam tempus. Etiam porttitor urna feugiat nibh elementum, et tempor dolor mattis. Donec accumsan enim augue, a vulputate nisi sodales sit amet. Proin bibendum ex eget mauris cursus euismod nec et nibh. Maecenas ac gravida ante, nec cursus dui. Vivamus purus nibh, placerat ac purus eget, sagittis vestibulum metus. Sed vestibulum bibendum lectus gravida commodo. Pellentesque auctor leo vitae sagittis suscipit.
+            Standard 3D Gaussian Splatting (3DGS) enables real-time rendering but suffers from popping artifacts due to approximate depth sorting. StopThePop addresses this issue by introducing a hierarchical sorting scheme that provides more accurate depth ordering at an additional computational cost. In this work, we investigate whether the visual improvements of StopThePop can be achieved without its additional inference-time cost. We propose a renderer distillation approach that finetunes a pretrained Gaussian scene such that images rendered using standard 3DGS closely match those rendered using StopThePop. By directly optimizing the Gaussian representation, our method shifts the additional computational cost from inference to training. We show that the fine-tuned Gaussian scenes achieve rendering quality and temporal consistency comparable to those of StopThePop while retaining the computational efficiency of standard 3DGS.
           </p>
         </div>
       </div>
@@ -529,146 +431,246 @@
 </section>
 <!-- End paper abstract -->
 
-
-<!-- Image carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <div id="results-carousel" class="carousel results-carousel">
-       <div class="item">
-        <!-- TODO: Replace with your research result images -->
-        <img src="static/images/carousel1.jpg" alt="First research result visualization" loading="lazy"/>
-        <!-- TODO: Replace with description of this result -->
-        <h2 class="subtitle has-text-centered">
-          First image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel2.jpg" alt="Second research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-          Second image description.
-        </h2>
-      </div>
-      <div class="item">
-        <!-- Your image here -->
-        <img src="static/images/carousel3.jpg" alt="Third research result visualization" loading="lazy"/>
-        <h2 class="subtitle has-text-centered">
-         Third image description.
-       </h2>
-     </div>
-     <div class="item">
-      <!-- Your image here -->
-      <img src="static/images/carousel4.jpg" alt="Fourth research result visualization" loading="lazy"/>
-      <h2 class="subtitle has-text-centered">
-        Fourth image description.
-      </h2>
+<section class="section paper-block">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Introduction</h2>
+    <div class="content writeup">
+      <p>In recent years, 3D Gaussian Splatting (3DGS) has become a widely used technique for rendering photorealistic 3D scenes. To achieve real-time rendering throughput, 3DGS adopts an approximate sorting scheme in which the renderer sorts Gaussians by the depth of their centers and uses the same ordering to blend them at every pixel within a tile. This can lead to two types of artifacts:</p>
+      <ol>
+        <li><strong>Blending artifacts</strong>: occur when overlapping Gaussians are composited in an incorrect depth order, resulting in erroneous occlusion and color bleeding (<a href="#fig-train-comparison">Figure 1</a>).</li>
+        <li><strong>Popping artifacts</strong>: occur when small changes in camera viewpoints trigger abrupt changes in the sorting order, causing discontinuities in appearance across frames.</li>
+      </ol>
+      <figure class="paper-figure-group" id="fig-train-comparison">
+        <div class="figure-grid cols-2">
+          <figure>
+            <img src="assets/rendered_comp/train/3dgs.png" alt="Train scene rendered with standard 3DGS, showing blending artifacts.">
+            <figcaption>3DGS</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/rendered_comp/train/stopthepop.png" alt="The same train view rendered with StopThePop.">
+            <figcaption>StopThePop</figcaption>
+          </figure>
+        </div>
+        <figcaption><span class="fig-idx">Figure 1.</span> Comparison of 3DGS and StopThePop on the pretrained <code>train</code> scene from the same camera pose.</figcaption>
+      </figure>
+      <p><a href="https://doi.org/10.1145/3658187" target="_blank" rel="noopener">StopThePop</a> addresses both artifacts through a hierarchical sorting scheme that approximates per-pixel depth ordering. However, this introduces additional computational overhead that becomes increasingly significant at higher image resolutions. Moreover, many of its sorting corrections have negligible visual impact on the rendered image (<a href="#fig-sort-error">Figure 2</a>). This motivates us to investigate whether accurate depth sorting is necessary to eliminate these rendering artifacts, or whether similar visual improvements can be achieved by directly optimizing the Gaussian representation.</p>
+      <figure class="paper-figure-group" id="fig-sort-error">
+        <div class="figure-grid cols-3">
+          <figure>
+            <img src="assets/motivation/3dgs_sort_opacity.png" alt="Sorting error of standard 3DGS on the train scene.">
+            <figcaption>3DGS sorting error</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/motivation/stopthepop_sort_opacity.png" alt="Sorting error of StopThePop on the train scene.">
+            <figcaption>StopThePop sorting error</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/motivation/difference.png" alt="RGB difference between 3DGS and StopThePop on the train scene.">
+            <figcaption>RGB difference</figcaption>
+          </figure>
+        </div>
+        <figcaption><span class="fig-idx">Figure 2.</span> Sorting errors and their visual effect on the <code>train</code> scene. High sorting error does not always mean a visible error.</figcaption>
+      </figure>
     </div>
   </div>
-</div>
-</div>
 </section>
-<!-- End image carousel -->
 
+<section class="section paper-block hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="content writeup">
+      <p>Given a pretrained 3DGS scene with parameters \(\theta_0\), we finetune its Gaussian parameters such that the standard 3DGS renderer reproduces the images generated by StopThePop. Specifically, we maintain two copies of the same scene: one serving as a fixed teacher \(\theta_0\), rendered with StopThePop, and the other as a trainable student \(\theta\), initialized at \(\theta = \theta_0\) and rendered with standard 3DGS.</p>
+      <p>For a set of sampled camera poses \(\{v_i\}_{i=1}^{N}\), we render both scenes and minimize the pixel-wise reconstruction loss between their corresponding images. The teacher reference is</p>
+      <div class="equation">
+        $$I_i^{\mathrm{ref}} = R_{\mathrm{STP}}(\theta_0, v_i)$$
+      </div>
+      <p>and the student \(\theta\) is trained with</p>
+      <div class="equation">
+        $$\mathcal{L}(\theta)=\frac{1}{3NHW}\sum_{i=1}^{N}\sum_{p}\left\|R_{\mathrm{3DGS}}(\theta,v_i)[p]-I_i^{\mathrm{ref}}[p]\right\|_2$$
+      </div>
+      <p>where \(R_{\mathrm{STP}}\) and \(R_{\mathrm{3DGS}}\) are the StopThePop and standard 3DGS renderers, and \(p\) indexes the pixels of an \(H \times W\) image. We optimize the Gaussian positions, scales, rotations, opacities, and spherical harmonic coefficients, while keeping the number of Gaussians fixed.</p>
+      <!-- Renderer distillation pipeline figure -->
+      <p>At inference time, we render novel views directly from the finetuned parameters \(\theta^*\) using the unmodified 3DGS rasterizer. Rather than correcting the sorting order during rendering, our method optimizes the Gaussian representation to compensate for approximate depth sorting, shifting the additional computational cost from inference to training.</p>
+    </div>
+  </div>
+</section>
 
-
-
-<!-- Youtube video -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <h2 class="title is-3">Video Presentation</h2>
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- TODO: Replace with your YouTube video ID -->
-            <iframe data-src="https://www.youtube.com/embed/JkaxUblCGz0" title="Video presentation" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+<section class="section paper-block">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experiment 1: Blending Artifacts</h2>
+    <div class="content writeup">
+      <p>We finetune <code>train</code>, <code>playroom</code>, and <code>truck</code> on the dataset's training views, using StopThePop renders as supervision. In <a href="#fig-render-comparison">Figure 3</a>, drag the divider to compare two methods. 3DGS and StopThePop render the original scene. Ours renders the finetuned scene with standard 3DGS.</p>
+      <figure class="paper-figure-group" id="fig-render-comparison">
+      <div class="compare-switch" role="tablist" aria-label="Choose methods to compare">
+        <button type="button" class="compare-switch-btn image-pair-btn is-active" role="tab" aria-selected="true" data-left="ours" data-right="vanilla">Ours v.s. 3DGS</button>
+        <button type="button" class="compare-switch-btn image-pair-btn" role="tab" aria-selected="false" data-left="ours" data-right="stopthepop">Ours v.s. StopThePop</button>
+      </div>
+      <div class="scene-scroll">
+        <div class="scene-panel">
+          <p class="scene-name">Train</p>
+          <div class="image-compare" data-scene="train" style="--split: 50">
+            <div class="image-compare-frame">
+              <img class="compare-photo compare-right" alt="Train rendered with 3DGS." src="assets/rendered_comp/train/3dgs.png">
+              <div class="compare-clip">
+                <img class="compare-photo compare-left" alt="Train rendered with Ours." src="assets/rendered_comp/train/trained_3dgs.png">
+              </div>
+              <span class="compare-label compare-label-left is-ours">Ours</span>
+              <span class="compare-label compare-label-right is-vanilla">3DGS</span>
+            </div>
+            <div class="compare-divider">
+              <button type="button" class="compare-grip" role="slider" aria-label="Drag to compare. Left is Ours and right is 3DGS." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"></button>
+            </div>
+          </div>
+        </div>
+        <div class="scene-panel">
+          <p class="scene-name">Playroom</p>
+          <div class="image-compare" data-scene="playroom" style="--split: 50">
+            <div class="image-compare-frame">
+              <img class="compare-photo compare-right" alt="Playroom rendered with 3DGS." src="assets/rendered_comp/playroom/3dgs.png">
+              <div class="compare-clip">
+                <img class="compare-photo compare-left" alt="Playroom rendered with Ours." src="assets/rendered_comp/playroom/trained_3dgs.png">
+              </div>
+              <span class="compare-label compare-label-left is-ours">Ours</span>
+              <span class="compare-label compare-label-right is-vanilla">3DGS</span>
+            </div>
+            <div class="compare-divider">
+              <button type="button" class="compare-grip" role="slider" aria-label="Drag to compare. Left is Ours and right is 3DGS." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"></button>
+            </div>
+          </div>
+        </div>
+        <div class="scene-panel">
+          <p class="scene-name">Truck</p>
+          <div class="image-compare" data-scene="truck" style="--split: 50">
+            <div class="image-compare-frame">
+              <img class="compare-photo compare-right" alt="Truck rendered with 3DGS." src="assets/rendered_comp/truck/3dgs.png">
+              <div class="compare-clip">
+                <img class="compare-photo compare-left" alt="Truck rendered with Ours." src="assets/rendered_comp/truck/trained_3dgs.png">
+              </div>
+              <span class="compare-label compare-label-left is-ours">Ours</span>
+              <span class="compare-label compare-label-right is-vanilla">3DGS</span>
+            </div>
+            <div class="compare-divider">
+              <button type="button" class="compare-grip" role="slider" aria-label="Drag to compare. Left is Ours and right is 3DGS." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"></button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-<!-- End youtube video -->
-
-
-<!-- Video carousel -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title is-3">Another Carousel</h2>
-      <div id="results-carousel" class="carousel results-carousel">
-        <div class="item item-video1">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video2">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel2.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="item item-video3">
-          <!-- TODO: Add poster image for better preview -->
-          <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
-            <!-- Your video file here -->
-            <source src="static/videos/carousel3.mp4" type="video/mp4">
-          </video>
-        </div>
+      <figcaption><span class="fig-idx">Figure 3.</span> Qualitative comparison on <code>train</code>, <code>playroom</code>, and <code>truck</code>. Scroll across the scenes. The left side of each divider is one method and the right side is the other.</figcaption>
+      </figure>
+      <p>In <a href="#tab-psnr">Table 1</a>, for each scene, we sample 50 held-out camera poses at the midpoints between training camera poses and compute the PSNR between our renderings and those produced by 3DGS and StopThePop. Across all eight scenes, our renderings are much closer to those of StopThePop than to those of the original 3DGS.</p>
+      <div class="paper-table" id="tab-psnr">
+      <div class="paper-scroll">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>bicycle</th>
+              <th>bonsai</th>
+              <th>garden</th>
+              <th>kitchen</th>
+              <th>playroom</th>
+              <th>room</th>
+              <th>train</th>
+              <th>truck</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PSNR(Ours, 3DGS)</td>
+              <td>28.65 ± 0.70</td>
+              <td>36.59 ± 0.50</td>
+              <td>26.00 ± 0.25</td>
+              <td>25.50 ± 0.87</td>
+              <td>29.62 ± 0.92</td>
+              <td>34.54 ± 0.60</td>
+              <td>26.01 ± 1.13</td>
+              <td>27.51 ± 0.68</td>
+            </tr>
+            <tr>
+              <td>PSNR(Ours, StopThePop)</td>
+              <td>37.04 ± 0.67</td>
+              <td>45.98 ± 0.31</td>
+              <td>40.04 ± 0.47</td>
+              <td>44.23 ± 0.39</td>
+              <td>42.72 ± 0.76</td>
+              <td>45.68 ± 0.64</td>
+              <td>31.40 ± 0.83</td>
+              <td>39.69 ± 0.34</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption"><span class="fig-idx">Table 1.</span> PSNR (dB) between our renderings and those of 3DGS and StopThePop.</p>
       </div>
     </div>
   </div>
 </section>
-<!-- End video carousel -->
 
-
-
-
-
-
-<!-- Paper poster -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <!-- TODO: Replace with your poster PDF -->
-      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
-          </iframe>
-        
+<section class="section paper-block hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experiment 2: Popping Artifacts</h2>
+    <div class="content writeup">
+      <p>To evaluate whether our method also eliminates popping artifacts, we render a smooth camera sequence using the same fine-tuned Gaussian scene. As shown in <a href="#fig-popping">Figure 4</a>, standard 3DGS exhibits abrupt changes in appearance between consecutive frames, whereas both StopThePop and our method produce more temporally consistent renderings.</p>
+      <figure class="paper-figure-group" id="fig-popping">
+      <div id="comparisons">
+        <div class="compare-switch" role="tablist" aria-label="Choose methods to compare">
+          <button type="button" class="compare-switch-btn is-active" role="tab" id="compare-tab-ours" aria-selected="true" aria-controls="video-compare" data-left="ours" data-right="vanilla">Ours v.s. 3DGS</button>
+          <button type="button" class="compare-switch-btn" role="tab" id="compare-tab-match" aria-selected="false" aria-controls="video-compare" data-left="ours" data-right="stopthepop">Ours v.s. StopThePop</button>
+        </div>
+        <div class="video-compare" id="video-compare" style="--split: 50">
+          <div class="video-compare-frame">
+            <video class="compare-video compare-right" muted loop playsinline preload="metadata" src="static/final/popping_comp/vanilla.mp4"></video>
+            <div class="compare-clip">
+              <video class="compare-video compare-left" muted loop playsinline preload="metadata" src="static/final/popping_comp/vanilla_trained.mp4"></video>
+            </div>
+            <span class="compare-label compare-label-left is-ours">Ours</span>
+            <span class="compare-label compare-label-right is-vanilla">3DGS</span>
+          </div>
+          <div class="compare-divider">
+            <button type="button" class="compare-grip" role="slider" aria-label="Drag to compare. Left is Ours and right is 3DGS." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"></button>
+          </div>
+        </div>
       </div>
+      <figcaption><span class="fig-idx">Figure 4.</span> Qualitative comparison of popping artifacts on a smooth camera path through the <code>train</code> scene. The left side of the divider is one method and the right side is the other.</figcaption>
+      </figure>
     </div>
-  </section>
-<!--End paper poster -->
-
-
-
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
-          <span class="copy-text">Copy</span>
-        </button>
-      </div>
-      <pre id="bibtex-code"><code>@article{YourPaperKey2024,
-  title={Your Paper Title Here},
-  author={First Author and Second Author and Third Author},
-  journal={Conference/Journal Name},
-  year={2024},
-  url={https://your-domain.com/your-project-page}
-}</code></pre>
-    </div>
+  </div>
 </section>
-<!--End BibTex citation -->
+
+<section class="section paper-block">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Experiment 3: Understanding Renderer Distillation</h2>
+    <div class="content writeup">
+      <p>To understand how renderer distillation eliminates sorting artifacts without changing the sorting scheme, we first consider a controlled 2D toy example consisting of three overlapping Gaussians (<a href="#fig-toy">Figure 5</a>). While standard 3DGS sorts the Gaussians by the depth of their centers, our reference renderer sorts them per pixel based on the depth at which each Gaussian reaches its peak density along the viewing ray.</p>
+      <p>Prior to distillation, standard 3DGS sorts the Gaussians in the order \(C \to A \to B\), whereas the reference renderer uses \(C \to B \to A\). Because the amber Gaussian \(A\) is blended before the blue Gaussian \(B\) in 3DGS, its rendering exhibits a stronger orange hue than the reference. After distillation, Gaussian \(C\) becomes more intensely blue and increases in opacity, reducing the contributions of \(A\) and \(B\). As a result, the rendered color becomes less sensitive to their relative ordering, allowing standard 3DGS to closely reproduce the reference rendering.</p>
+      <figure class="paper-figure" id="fig-toy">
+        <img src="assets/abaltion_understanding/toy_example.png" alt="Three-Gaussian toy before and after distillation, with 3DGS and per-ray color strips.">
+        <figcaption><span class="fig-idx">Figure 5.</span> Toy scene before distillation (left) and after (right). The dotted line is a held-out ray. The strips are standard 3DGS and per-ray depth sorting.</figcaption>
+      </figure>
+      <p>We observe similar behavior in real scenes (<a href="#fig-playroom">Figure 6</a>), where distillation adjusts the spatial distribution, colors, and opacities of Gaussians to compensate for incorrect depth ordering.</p>
+      <figure class="paper-figure-group" id="fig-playroom">
+      <div class="playroom-row">
+        <div class="playroom-pair">
+          <p class="playroom-phase">Before Training</p>
+          <div class="playroom-pair-body">
+            <img class="playroom-photo" src="assets/abaltion_understanding/vanilla_before.png" alt="Playroom patch rendered with 3DGS before distillation.">
+            <img class="playroom-plot" src="assets/abaltion_understanding/projected_before.png" alt="Gaussian centers by depth and image row before distillation.">
+          </div>
+        </div>
+        <div class="playroom-pair">
+          <p class="playroom-phase">After Training</p>
+          <div class="playroom-pair-body">
+            <img class="playroom-photo" src="assets/abaltion_understanding/vanilla_after.png" alt="The same playroom patch after distillation.">
+            <img class="playroom-plot" src="assets/abaltion_understanding/projected_after.png" alt="Gaussian centers by depth and image row after distillation.">
+          </div>
+        </div>
+      </div>
+      <figcaption><span class="fig-idx">Figure 6.</span> Effect of distillation on a patch of <code>playroom</code>. Each rendered patch is paired with the Gaussian centers plotted by depth and image row, before distillation and after.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
   </div>
   </main>
 

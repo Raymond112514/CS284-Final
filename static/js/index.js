@@ -1,41 +1,5 @@
 window.HELP_IMPROVE_VIDEOJS = false;
 
-// More Works Dropdown Functionality
-function toggleMoreWorks() {
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (dropdown.classList.contains('show')) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    } else {
-        dropdown.classList.add('show');
-        button.classList.add('active');
-    }
-}
-
-// Close dropdown when clicking outside
-document.addEventListener('click', function(event) {
-    const container = document.querySelector('.more-works-container');
-    const dropdown = document.getElementById('moreWorksDropdown');
-    const button = document.querySelector('.more-works-btn');
-    
-    if (container && !container.contains(event.target)) {
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
-});
-
-// Close dropdown on escape key
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        const dropdown = document.getElementById('moreWorksDropdown');
-        const button = document.querySelector('.more-works-btn');
-        dropdown.classList.remove('show');
-        button.classList.remove('active');
-    }
-});
-
 // Copy BibTeX to clipboard
 function copyBibTeX() {
     const bibtexElement = document.getElementById('bibtex-code');
@@ -119,7 +83,7 @@ function setupVideoCarouselAutoplay() {
     });
 }
 
-var PROJECT_TABS = ['proposal', 'milestone', 'final'];
+var PROJECT_TABS = ['final', 'milestone', 'proposal'];
 
 function pausePanelMedia(panel) {
     panel.querySelectorAll('video').forEach(function(video) {
@@ -164,7 +128,7 @@ function layoutCarousels() {
 function showProjectTab(tabId, options) {
     options = options || {};
     if (PROJECT_TABS.indexOf(tabId) === -1) {
-        tabId = 'proposal';
+        tabId = 'final';
     }
 
     document.querySelectorAll('.project-tab').forEach(function(tab) {
@@ -183,8 +147,16 @@ function showProjectTab(tabId, options) {
         }
     });
 
+    if (window.syncVideoCompare) {
+        window.syncVideoCompare(tabId === 'final');
+    }
+
     if (tabId === 'final') {
-        layoutCarousels();
+        try {
+            layoutCarousels();
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     if (options.updateHash) {
@@ -200,7 +172,7 @@ function showProjectTab(tabId, options) {
 }
 
 function tabForHash(hash) {
-    var id = (hash || '#proposal').replace('#', '');
+    var id = (hash || '#final').replace('#', '');
     if (PROJECT_TABS.indexOf(id) !== -1) return id;
 
     var target = document.getElementById(id);
@@ -210,7 +182,7 @@ function tabForHash(hash) {
             return panel.dataset.tab;
         }
     }
-    return 'proposal';
+    return 'final';
 }
 
 function scrollToHashTarget() {
@@ -287,8 +259,338 @@ function renderPageMath() {
     }
 }
 
+var COMPARE_METHODS = {
+    vanilla: {
+        src: 'static/final/popping_comp/vanilla.mp4',
+        label: '3DGS',
+        tone: 'vanilla'
+    },
+    stopthepop: {
+        src: 'static/final/popping_comp/stopthepop.mp4',
+        label: 'StopThePop',
+        tone: 'stop'
+    },
+    ours: {
+        src: 'static/final/popping_comp/vanilla_trained.mp4',
+        label: 'Ours',
+        tone: 'ours'
+    }
+};
+
+function initVideoCompare() {
+    var root = document.getElementById('video-compare');
+    if (!root) return;
+
+    var leftVideo = root.querySelector('.compare-left');
+    var rightVideo = root.querySelector('.compare-right');
+    var leftLabel = root.querySelector('.compare-label-left');
+    var rightLabel = root.querySelector('.compare-label-right');
+    var grip = root.querySelector('.compare-grip');
+    var caption = document.getElementById('compare-caption');
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('#comparisons .compare-switch-btn'));
+    var split = 50;
+    var dragging = false;
+    var active = false;
+
+    function sizeLeftVideo() {
+        leftVideo.style.width = root.clientWidth + 'px';
+    }
+
+    function setSplit(next) {
+        split = Math.max(0, Math.min(100, next));
+        root.style.setProperty('--split', split);
+        grip.setAttribute('aria-valuenow', String(Math.round(split)));
+        leftLabel.classList.toggle('is-faded', split < 22);
+        rightLabel.classList.toggle('is-faded', split > 78);
+    }
+
+    function splitFromEvent(event) {
+        var rect = root.getBoundingClientRect();
+        if (!rect.width) return split;
+        return ((event.clientX - rect.left) / rect.width) * 100;
+    }
+
+    function loadVideo(video, method, time, shouldPlay) {
+        if (video.dataset.method === method) {
+            if (shouldPlay) video.play().catch(function() {});
+            return;
+        }
+        video.dataset.method = method;
+        video._compareToken = (video._compareToken || 0) + 1;
+        var token = video._compareToken;
+        video.addEventListener('loadeddata', function onLoad() {
+            video.removeEventListener('loadeddata', onLoad);
+            if (video._compareToken !== token) return;
+            if (Number.isFinite(time)) {
+                var duration = video.duration || time;
+                video.currentTime = Math.min(time, Math.max(0, duration - 0.05));
+            }
+            if (shouldPlay) video.play().catch(function() {});
+        });
+        video.src = COMPARE_METHODS[method].src;
+    }
+
+    function paintLabel(label, method) {
+        var info = COMPARE_METHODS[method];
+        label.textContent = info.label;
+        label.classList.remove('is-vanilla', 'is-stop', 'is-ours');
+        label.classList.add('is-' + info.tone);
+    }
+
+    function selectComparison(button) {
+        var left = button.dataset.left;
+        var right = button.dataset.right;
+        var time = leftVideo.currentTime || 0;
+        buttons.forEach(function(item) {
+            var selected = item === button;
+            item.classList.toggle('is-active', selected);
+            item.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        paintLabel(leftLabel, left);
+        paintLabel(rightLabel, right);
+        if (caption) {
+            caption.textContent = 'Drag the divider. The left side is ' + COMPARE_METHODS[left].label + ' and the right side is ' + COMPARE_METHODS[right].label + '.';
+        }
+        grip.setAttribute('aria-label', 'Drag to compare. Left is ' + COMPARE_METHODS[left].label + ' and right is ' + COMPARE_METHODS[right].label + '.');
+        loadVideo(leftVideo, left, time, active);
+        loadVideo(rightVideo, right, time, active);
+    }
+
+    function playVideo(video) {
+        if (!active) return;
+        var attempt = function() {
+            if (!active) return;
+            video.play().catch(function() {});
+        };
+        if (video.readyState >= 2) attempt();
+        else video.addEventListener('canplay', attempt, { once: true });
+    }
+
+    function syncPlayback(shouldPlay) {
+        active = shouldPlay;
+        if (shouldPlay) {
+            sizeLeftVideo();
+            playVideo(leftVideo);
+            playVideo(rightVideo);
+        } else {
+            leftVideo.pause();
+            rightVideo.pause();
+        }
+    }
+
+    function syncFrames() {
+        if (active) {
+            if (leftVideo.paused && leftVideo.readyState >= 2) leftVideo.play().catch(function() {});
+            if (rightVideo.paused && rightVideo.readyState >= 2) rightVideo.play().catch(function() {});
+            if (!leftVideo.seeking && !rightVideo.seeking && leftVideo.readyState >= 2 && rightVideo.readyState >= 2) {
+                if (Math.abs(rightVideo.currentTime - leftVideo.currentTime) > 0.08) {
+                    rightVideo.currentTime = leftVideo.currentTime;
+                }
+            }
+        }
+        requestAnimationFrame(syncFrames);
+    }
+
+    root.addEventListener('pointerdown', function(event) {
+        if (event.button !== undefined && event.button !== 0) return;
+        dragging = true;
+        try {
+            root.setPointerCapture(event.pointerId);
+        } catch (error) {}
+        setSplit(splitFromEvent(event));
+    });
+
+    root.addEventListener('pointermove', function(event) {
+        if (!dragging) return;
+        setSplit(splitFromEvent(event));
+    });
+
+    function endDrag() {
+        dragging = false;
+    }
+
+    root.addEventListener('pointerup', endDrag);
+    root.addEventListener('pointercancel', endDrag);
+
+    grip.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowLeft') setSplit(split - 2);
+        else if (event.key === 'ArrowRight') setSplit(split + 2);
+        else if (event.key === 'Home') setSplit(0);
+        else if (event.key === 'End') setSplit(100);
+        else return;
+        event.preventDefault();
+    });
+
+    buttons.forEach(function(button, index) {
+        button.addEventListener('click', function() {
+            selectComparison(button);
+        });
+        button.addEventListener('keydown', function(event) {
+            var next = null;
+            if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+            if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+            if (next === null) return;
+            event.preventDefault();
+            buttons[next].focus();
+            selectComparison(buttons[next]);
+        });
+    });
+
+    leftVideo.dataset.method = 'ours';
+    rightVideo.dataset.method = 'vanilla';
+    sizeLeftVideo();
+    window.addEventListener('resize', sizeLeftVideo);
+    if (window.ResizeObserver) {
+        new ResizeObserver(sizeLeftVideo).observe(root);
+    }
+    setSplit(50);
+    window.syncVideoCompare = syncPlayback;
+    syncPlayback(!document.getElementById('panel-final').hidden);
+    requestAnimationFrame(syncFrames);
+}
+
+var IMAGE_METHODS = {
+    vanilla: { file: '3dgs.png', label: '3DGS', tone: 'vanilla' },
+    stopthepop: { file: 'stopthepop.png', label: 'StopThePop', tone: 'stop' },
+    ours: { file: 'trained_3dgs.png', label: 'Ours', tone: 'ours' }
+};
+
+function initImageCompare() {
+    var figure = document.getElementById('fig-render-comparison');
+    if (!figure) return;
+
+    var compares = Array.prototype.slice.call(figure.querySelectorAll('.image-compare'));
+    var buttons = Array.prototype.slice.call(figure.querySelectorAll('.image-pair-btn'));
+    var caption = document.getElementById('image-compare-caption');
+    if (!compares.length) return;
+
+    function imageSrc(scene, method) {
+        return 'assets/rendered_comp/' + scene + '/' + IMAGE_METHODS[method].file;
+    }
+
+    function sizeLeft(root) {
+        var frame = root.querySelector('.image-compare-frame');
+        var left = root.querySelector('.compare-left');
+        if (!frame || !left) return;
+        left.style.width = frame.clientWidth + 'px';
+        left.style.height = frame.clientHeight + 'px';
+    }
+
+    function sizeAll() {
+        compares.forEach(sizeLeft);
+    }
+
+    function setSplit(root, next) {
+        var split = Math.max(0, Math.min(100, next));
+        var grip = root.querySelector('.compare-grip');
+        var leftLabel = root.querySelector('.compare-label-left');
+        var rightLabel = root.querySelector('.compare-label-right');
+        root.style.setProperty('--split', split);
+        grip.setAttribute('aria-valuenow', String(Math.round(split)));
+        leftLabel.classList.toggle('is-faded', split < 22);
+        rightLabel.classList.toggle('is-faded', split > 78);
+    }
+
+    function splitFromEvent(root, event) {
+        var rect = root.getBoundingClientRect();
+        if (!rect.width) return 50;
+        return ((event.clientX - rect.left) / rect.width) * 100;
+    }
+
+    function paintLabel(label, method) {
+        var info = IMAGE_METHODS[method];
+        label.textContent = info.label;
+        label.classList.remove('is-vanilla', 'is-stop', 'is-ours');
+        label.classList.add('is-' + info.tone);
+    }
+
+    function selectComparison(button) {
+        var left = button.dataset.left;
+        var right = button.dataset.right;
+        buttons.forEach(function(item) {
+            var selected = item === button;
+            item.classList.toggle('is-active', selected);
+            item.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        compares.forEach(function(root) {
+            var scene = root.dataset.scene;
+            var leftImage = root.querySelector('.compare-left');
+            var rightImage = root.querySelector('.compare-right');
+            var sceneName = scene.charAt(0).toUpperCase() + scene.slice(1);
+            leftImage.src = imageSrc(scene, left);
+            rightImage.src = imageSrc(scene, right);
+            leftImage.alt = sceneName + ' rendered with ' + IMAGE_METHODS[left].label + '.';
+            rightImage.alt = sceneName + ' rendered with ' + IMAGE_METHODS[right].label + '.';
+            paintLabel(root.querySelector('.compare-label-left'), left);
+            paintLabel(root.querySelector('.compare-label-right'), right);
+            root.querySelector('.compare-grip').setAttribute('aria-label', 'Drag to compare. Left is ' + IMAGE_METHODS[left].label + ' and right is ' + IMAGE_METHODS[right].label + '.');
+        });
+        if (caption) {
+            caption.textContent = 'Drag the divider. The left side is ' + IMAGE_METHODS[left].label + ' and the right side is ' + IMAGE_METHODS[right].label + '.';
+        }
+    }
+
+    compares.forEach(function(root) {
+        var dragging = false;
+        root.addEventListener('pointerdown', function(event) {
+            if (event.button !== undefined && event.button !== 0) return;
+            dragging = true;
+            try {
+                root.setPointerCapture(event.pointerId);
+            } catch (error) {}
+            setSplit(root, splitFromEvent(root, event));
+        });
+        root.addEventListener('pointermove', function(event) {
+            if (!dragging) return;
+            setSplit(root, splitFromEvent(root, event));
+        });
+        function endDrag() {
+            dragging = false;
+        }
+        root.addEventListener('pointerup', endDrag);
+        root.addEventListener('pointercancel', endDrag);
+        root.querySelector('.compare-grip').addEventListener('keydown', function(event) {
+            var current = parseFloat(root.style.getPropertyValue('--split')) || 50;
+            if (event.key === 'ArrowLeft') setSplit(root, current - 2);
+            else if (event.key === 'ArrowRight') setSplit(root, current + 2);
+            else if (event.key === 'Home') setSplit(root, 0);
+            else if (event.key === 'End') setSplit(root, 100);
+            else return;
+            event.preventDefault();
+        });
+        root.querySelector('.compare-right').addEventListener('load', function() {
+            sizeLeft(root);
+        });
+    });
+
+    buttons.forEach(function(button, index) {
+        button.addEventListener('click', function() {
+            selectComparison(button);
+        });
+        button.addEventListener('keydown', function(event) {
+            var next = null;
+            if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+            if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+            if (next === null) return;
+            event.preventDefault();
+            buttons[next].focus();
+            selectComparison(buttons[next]);
+        });
+    });
+
+    sizeAll();
+    window.addEventListener('resize', sizeAll);
+    if (window.ResizeObserver) {
+        compares.forEach(function(root) {
+            new ResizeObserver(function() { sizeLeft(root); }).observe(root);
+        });
+    }
+}
+
 $(document).ready(function() {
     bulmaSlider.attach();
+    initVideoCompare();
+    initImageCompare();
     initProjectTabs();
     renderPageMath();
 })
