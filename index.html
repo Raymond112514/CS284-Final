@@ -21,7 +21,7 @@
   <!-- TODO: Replace with your institution or lab name -->
   <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
   <!-- TODO: Same as paper title above -->
-  <meta property="og:title" content="PAPER_TITLE">
+  <meta property="og:title" content="Renderer Distillation for Sorting-Robust Gaussian Splatting">
   <!-- TODO: Same as description above -->
   <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
   <!-- TODO: Replace with your actual website URL -->
@@ -44,7 +44,7 @@
   <!-- TODO: Replace with first author's Twitter handle -->
   <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
   <!-- TODO: Same as paper title above -->
-  <meta name="twitter:title" content="PAPER_TITLE">
+  <meta name="twitter:title" content="Renderer Distillation for Sorting-Robust Gaussian Splatting">
   <!-- TODO: Same as description above -->
   <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
   <!-- TODO: Same as social preview image above -->
@@ -52,7 +52,7 @@
   <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
 
   <!-- Academic/Research Specific -->
-  <meta name="citation_title" content="PAPER_TITLE">
+  <meta name="citation_title" content="Renderer Distillation for Sorting-Robust Gaussian Splatting">
   <meta name="citation_author" content="FIRST_AUTHOR_LAST, FIRST_AUTHOR_FIRST">
   <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
   <meta name="citation_publication_date" content="2024">
@@ -74,7 +74,7 @@
 
 
   <!-- TODO: Replace with your paper title and authors -->
-  <title>CS284 Final Project</title>
+  <title>Renderer Distillation for Sorting-Robust Gaussian Splatting</title>
   
   <!-- Critical CSS - Load synchronously -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
@@ -366,7 +366,7 @@
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Final Project (TBD)</h1>
+            <h1 class="title is-1 publication-title">Renderer Distillation for Sorting-Robust Gaussian Splatting</h1>
             <div class="is-size-5 publication-authors">
               <span class="author-block">Noah Steigler,</span>
               <span class="author-block">Raymond Tsao,</span>
@@ -380,7 +380,7 @@
             <div class="has-text-centered milestone-links">
               <div class="publication-links">
                 <span class="link-block">
-                  <a href="static/milestone/milestone.pdf" target="_blank" rel="noopener"
+                  <a href="CS284_Final_Paper.pdf" target="_blank" rel="noopener"
                   class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -425,6 +425,17 @@
             Standard 3D Gaussian Splatting (3DGS) enables real-time rendering but suffers from popping artifacts due to approximate depth sorting. StopThePop addresses this issue by introducing a hierarchical sorting scheme that provides more accurate depth ordering at an additional computational cost. In this work, we investigate whether the visual improvements of StopThePop can be achieved without its additional inference-time cost. We propose a renderer distillation approach that finetunes a pretrained Gaussian scene such that images rendered using standard 3DGS closely match those rendered using StopThePop. By directly optimizing the Gaussian representation, our method shifts the additional computational cost from inference to training. We show that the fine-tuned Gaussian scenes achieve rendering quality and temporal consistency comparable to those of StopThePop while retaining the computational efficiency of standard 3DGS.
           </p>
         </div>
+        <details class="novelty-statement">
+          <summary>Novelty Statement</summary>
+          <div class="novelty-body">
+            <p>We build on the official StopThePop implementation. Our contributions are:</p>
+            <ul>
+              <li>We implemented a training pipeline for finetuning a pretrained Gaussian scene so that the standard 3DGS rasterizer can reproduce the appearance of StopThePop.</li>
+              <li>We evaluate teacher agreement on held-out views across eight scenes and show qualitative reductions in blending artifacts on three scenes.</li>
+              <li>We use a three-Gaussian example to show how changes in opacity can compensate for an incorrect blending order.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
   </div>
