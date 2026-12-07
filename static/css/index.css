@@ -1080,10 +1080,19 @@ a:focus {
   z-index: 1;
 }
 
-.compare-clip .compare-left {
+.video-compare .compare-clip {
+  clip-path: inset(0);
+}
+
+.content.writeup .video-compare .compare-clip video.compare-left {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
   width: auto;
   height: 100%;
   max-width: none;
+  object-position: center center;
 }
 
 .compare-label {

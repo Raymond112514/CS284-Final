@@ -293,7 +293,13 @@ function initVideoCompare() {
     var active = false;
 
     function sizeLeftVideo() {
-        leftVideo.style.width = root.clientWidth + 'px';
+        var frame = root.querySelector('.video-compare-frame') || root;
+        leftVideo.style.left = '0px';
+        leftVideo.style.top = '0px';
+        leftVideo.style.right = 'auto';
+        leftVideo.style.bottom = 'auto';
+        leftVideo.style.width = frame.clientWidth + 'px';
+        leftVideo.style.height = frame.clientHeight + 'px';
     }
 
     function setSplit(next) {
@@ -378,12 +384,15 @@ function initVideoCompare() {
         }
     }
 
-    function syncFrames() {
-        if (active) {
+    var lastSync = 0;
+
+    function syncFrames(now) {
+        if (active && now - lastSync > 500) {
+            lastSync = now;
             if (leftVideo.paused && leftVideo.readyState >= 2) leftVideo.play().catch(function() {});
             if (rightVideo.paused && rightVideo.readyState >= 2) rightVideo.play().catch(function() {});
             if (!leftVideo.seeking && !rightVideo.seeking && leftVideo.readyState >= 2 && rightVideo.readyState >= 2) {
-                if (Math.abs(rightVideo.currentTime - leftVideo.currentTime) > 0.08) {
+                if (Math.abs(rightVideo.currentTime - leftVideo.currentTime) > 0.35) {
                     rightVideo.currentTime = leftVideo.currentTime;
                 }
             }
@@ -394,9 +403,12 @@ function initVideoCompare() {
     root.addEventListener('pointerdown', function(event) {
         if (event.button !== undefined && event.button !== 0) return;
         dragging = true;
+        active = true;
         try {
             root.setPointerCapture(event.pointerId);
         } catch (error) {}
+        if (leftVideo.paused) leftVideo.play().catch(function() {});
+        if (rightVideo.paused) rightVideo.play().catch(function() {});
         setSplit(splitFromEvent(event));
     });
 
