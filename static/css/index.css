@@ -636,6 +636,29 @@ a:focus {
   line-height: 1.7;
 }
 
+.writeup ol.references {
+  margin: 0.25rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.writeup ol.references li {
+  margin: 0.7rem 0;
+  padding-left: 0.35rem;
+}
+
+.writeup .member-contribution h3 {
+  margin-top: 1.15rem;
+  margin-bottom: 0.2rem;
+}
+
+.writeup .member-contribution:first-child h3 {
+  margin-top: 0.15rem;
+}
+
+.writeup .member-contribution ul {
+  margin: 0 0 0.15rem;
+}
+
 .writeup a {
   font-weight: 600;
 }
